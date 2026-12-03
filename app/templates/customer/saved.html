@@ -1,0 +1,6 @@
+{% extends "customer/layout.html" %}
+{% block title %}Saved projects{% endblock %}
+{% block nav_active %}saved{% endblock %}
+{% block heading %}Saved projects{% endblock %}
+{% block content %}<div class="project-grid" id="saved-grid" style="--x:1"></div>{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/account-saved.js') }}"></script>{% endblock %}

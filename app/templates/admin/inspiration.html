@@ -1,0 +1,9 @@
+{% extends "admin/layout.html" %}
+{% block title %}Inspiration{% endblock %}
+{% block nav_active %}inspiration{% endblock %}
+{% block heading %}Inspiration gallery{% endblock %}
+{% block content %}
+{% set cfg = {"name": "inspiration", "api": "/api/admin/inspiration", "singular": "image", "intro": "Images people can filter by room, style, colour and category.", "columns": [{"key": "image", "label": "Image", "type": "image"}, {"key": "title", "label": "Title", "type": "text"}, {"key": "room", "label": "Room", "type": "text"}, {"key": "style", "label": "Style", "type": "text"}, {"key": "color", "label": "Colour", "type": "text"}, {"key": "is_published", "label": "Status", "type": "published"}], "fields": [{"name": "title", "label": "Title", "type": "text", "required": true}, {"name": "room", "label": "Room", "type": "text", "required": false}, {"name": "style", "label": "Style", "type": "text", "required": false}, {"name": "color", "label": "Colour", "type": "text", "required": false}, {"name": "category_id", "label": "Design category", "type": "select", "required": false, "optionsUrl": "/api/categories", "blank": "None"}, {"name": "is_published", "label": "Published", "type": "checkbox", "required": false, "default": true}], "image": {"field": "image", "label": "Image (required)"}} %}
+{% include "admin/_resource.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-resource.js') }}"></script>{% endblock %}

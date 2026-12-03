@@ -1,0 +1,98 @@
+/* design tokens, everything else reads from here */
+:root {
+  /* colour (light) */
+  --bg: #f5f6f4;
+  --surface: #ffffff;
+  --surface-2: #ebeeeb;
+  --ink: #0d1210;
+  --ink-soft: #3b4540;
+  --ink-faint: #5b6661;
+  --stone: #c9d2cd;
+  --beige: #e1e7e3;
+  --line: #dce2de;
+  --accent: #0f766e;
+  --accent-dark: #0a5a54;
+  --accent-glow: #5eead4;
+  --on-dark: #f5f6f4;   /* text that sits on the always-dark bands (hero, footer, sidebar) */
+  --on-ink: #f5f6f4;    /* text that sits on --ink fills, flips in dark mode */
+  --band: #0b1110;      /* the always-dark sections */
+  --header-bg: rgba(245, 246, 244, 0.82);
+  --success: #2f7a4f;
+  --warning: #a8741a;
+  --danger: #b0372f;
+  --info: #3b6a8a;
+
+  /* type */
+  --font-serif: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;   /* headings, name kept for old rules */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.15rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem);
+  --fs-2xl: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem);
+  --fs-hero: clamp(2.6rem, 1.4rem + 5.2vw, 5.6rem);
+  --lh-tight: 1.08;
+  --lh-body: 1.7;
+
+  /* spacing */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 5rem;
+  --sp-9: 8rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  /* shape */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(10, 20, 17, 0.06);
+  --shadow-md: 0 10px 30px rgba(10, 20, 17, 0.09);
+  --shadow-lg: 0 28px 70px rgba(10, 20, 17, 0.2);
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-fast: 150ms var(--ease);
+  --t-base: 280ms var(--ease);
+  --t-slow: 700ms var(--ease);
+
+  /* layout */
+  --w-narrow: 44rem;
+  --w-content: 74rem;
+  --w-wide: 90rem;
+  --header-h: 4.5rem;
+  --sidebar-w: 16rem;
+  --sidebar-w-collapsed: 4.5rem;
+
+  /* breakpoints, for reference (media queries can't read vars):
+     mobile 375+, tablet 768, laptop 1024, desktop 1440 */
+}
+
+/* dark theme, switched with data-theme on <html> (see js/theme.js) */
+:root[data-theme="dark"] {
+  --bg: #0a0f0e;
+  --surface: #121918;
+  --surface-2: #182120;
+  --ink: #edf3f0;
+  --ink-soft: #b4c0bb;
+  --ink-faint: #8b9a94;
+  --stone: #3b4a46;
+  --beige: #1d2827;
+  --line: #243230;
+  --accent: #2dd4bf;
+  --accent-dark: #5eead4;
+  --on-ink: #0a0f0e;
+  --band: #060a09;
+  --header-bg: rgba(10, 15, 14, 0.8);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}

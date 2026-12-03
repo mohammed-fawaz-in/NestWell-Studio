@@ -1,0 +1,47 @@
+{% extends "admin/layout.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block nav_active %}dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="stat-cards" id="stats">
+  <div class="skeleton" style="height:5rem"></div><div class="skeleton" style="height:5rem"></div>
+  <div class="skeleton" style="height:5rem"></div><div class="skeleton" style="height:5rem"></div>
+</div>
+
+<div class="panels panels--3">
+  <section class="panel">
+    <div class="panel-head"><h2>Bookings and enquiries</h2><span class="sub">last 6 months</span></div>
+    <div class="panel-body"><div class="chart-box"><canvas id="chart-trend" aria-label="Bookings and enquiries per month" role="img"></canvas></div></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Booking status</h2></div>
+    <div class="panel-body"><div class="chart-box"><canvas id="chart-status" aria-label="Bookings by status" role="img"></canvas></div></div>
+  </section>
+</div>
+
+<div class="panels">
+  <section class="panel">
+    <div class="panel-head"><h2>Upcoming appointments</h2><a class="btn btn--ghost btn--sm" href="{{ url_for('admin.bookings_page') }}">All bookings</a></div>
+    <div class="panel-body panel-body--flush"><ul class="list" id="upcoming"></ul></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Recent bookings</h2></div>
+    <div class="panel-body panel-body--flush"><ul class="list" id="recent"></ul></div>
+  </section>
+</div>
+
+<div class="panels">
+  <section class="panel">
+    <div class="panel-head"><h2>Latest messages</h2><a class="btn btn--ghost btn--sm" href="{{ url_for('admin.messages_page') }}">Inbox</a></div>
+    <div class="panel-body panel-body--flush"><ul class="list" id="latest"></ul></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Recent activity</h2></div>
+    <div class="panel-body panel-body--flush"><ul class="list" id="activity"></ul></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script type="module" src="{{ url_for('static', filename='js/pages/admin-dashboard.js') }}"></script>
+{% endblock %}

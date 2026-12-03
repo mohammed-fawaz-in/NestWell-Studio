@@ -1,0 +1,9 @@
+{% extends "admin/layout.html" %}
+{% block title %}Testimonials{% endblock %}
+{% block nav_active %}testimonials{% endblock %}
+{% block heading %}Testimonials{% endblock %}
+{% block content %}
+{% set cfg = {"name": "testimonials", "api": "/api/admin/testimonials", "singular": "testimonial", "intro": "Only published testimonials appear on the home page.", "columns": [{"key": "author_name", "label": "Name", "type": "text"}, {"key": "content", "label": "Review", "type": "text"}, {"key": "rating", "label": "Rating", "type": "stars"}, {"key": "is_published", "label": "Status", "type": "published"}], "fields": [{"name": "author_name", "label": "Customer name", "type": "text", "required": true}, {"name": "author_title", "label": "Title or location", "type": "text", "required": false}, {"name": "content", "label": "Review", "type": "textarea", "required": true}, {"name": "rating", "label": "Rating (1 to 5)", "type": "number", "required": false, "min": 1, "max": 5, "default": 5}, {"name": "sort_order", "label": "Display order", "type": "number", "required": false}, {"name": "is_published", "label": "Published", "type": "checkbox", "required": false, "default": true}], "image": none} %}
+{% include "admin/_resource.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-resource.js') }}"></script>{% endblock %}

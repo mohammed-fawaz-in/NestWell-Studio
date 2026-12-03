@@ -1,0 +1,9 @@
+{% extends "admin/layout.html" %}
+{% block title %}Estimator pricing{% endblock %}
+{% block nav_active %}pricing{% endblock %}
+{% block heading %}Estimator pricing{% endblock %}
+{% block content %}
+{% set cfg = {"name": "pricing", "api": "/api/admin/pricing", "singular": "pricing rule", "intro": "These numbers drive the public budget estimator. Rates are per sq ft; quality and design are multipliers; kitchen and bedroom are fixed amounts.", "columns": [{"key": "group", "label": "Group", "type": "text"}, {"key": "label", "label": "Label", "type": "text"}, {"key": "key", "label": "Key", "type": "text"}, {"key": "value", "label": "Value", "type": "text"}, {"key": "is_active", "label": "Status", "type": "active"}], "fields": [{"name": "group", "label": "Group", "type": "select", "required": true, "options": [{"value": "rate", "label": "rate"}, {"value": "quality", "label": "quality"}, {"value": "design", "label": "design"}, {"value": "kitchen", "label": "kitchen"}, {"value": "extra", "label": "extra"}]}, {"name": "key", "label": "Key (no spaces)", "type": "text", "required": true}, {"name": "label", "label": "Label", "type": "text", "required": true}, {"name": "value", "label": "Value", "type": "number", "required": true, "step": "any"}, {"name": "sort_order", "label": "Display order", "type": "number", "required": false}, {"name": "is_active", "label": "Active", "type": "checkbox", "required": false, "default": true}], "image": none} %}
+{% include "admin/_resource.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-resource.js') }}"></script>{% endblock %}

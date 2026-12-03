@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Choose a new password{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card">
+  {% if valid %}
+  <h1>Choose a new password</h1>
+  <form data-auth="reset" data-token="{{ token }}" novalidate>
+    <div class="field"><label for="password">New password</label><input class="input" id="password" name="password" type="password" autocomplete="new-password" required>
+      <div class="field-help">At least 8 characters, with a letter and a number.</div></div>
+    <div class="field"><label for="confirm_password">Confirm password</label><input class="input" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required></div>
+    <button class="btn btn--block" type="submit">Update password</button>
+  </form>
+  {% else %}
+  <h1>Link expired</h1>
+  <p class="muted">This reset link is invalid, already used, or has expired.</p>
+  <a class="btn btn--block" href="{{ url_for('auth.forgot_page') }}">Request a new link</a>
+  {% endif %}
+</div></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/auth.js') }}"></script>{% endblock %}

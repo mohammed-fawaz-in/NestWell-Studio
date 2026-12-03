@@ -1,0 +1,20 @@
+{% extends "admin/layout.html" %}
+{% block title %}Messages{% endblock %}
+{% block nav_active %}messages{% endblock %}
+{% block heading %}Messages{% endblock %}
+{% block content %}
+<div class="inbox" id="inbox" data-can-delete="{{ 'yes' if current_user.has_role('admin', 'super_admin') else '' }}">
+  <div class="inbox-list">
+    <div class="inbox-filters">
+      <input class="input" id="q" type="search" placeholder="Search by email, name or reference" aria-label="Search enquiries">
+      <div class="row"><select class="select" id="status" aria-label="Status"><option value="">Any status</option><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select>
+        <select class="select" id="source" aria-label="Source"><option value="">All senders</option><option value="guest">Guests</option><option value="customer">Customers</option></select></div>
+      <div class="row"><input class="input" id="date_from" type="date" aria-label="From date"><input class="input" id="date_to" type="date" aria-label="To date"></div>
+      <div class="row"><label class="check"><input type="checkbox" id="unread"> Unread only</label><label class="check"><input type="checkbox" id="archived"> Archived</label></div>
+    </div>
+    <div id="convo-list"></div>
+  </div>
+  <div class="inbox-thread" id="thread"><div class="thread-empty">Select an enquiry to read it.</div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-messages.js') }}"></script>{% endblock %}

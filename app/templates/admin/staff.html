@@ -1,0 +1,10 @@
+{% extends "admin/layout.html" %}
+{% block title %}Staff & roles{% endblock %}
+{% block nav_active %}staff{% endblock %}
+{% block heading %}Staff &amp; roles{% endblock %}
+{% block content %}
+<div class="toolbar row--between"><span class="muted">Super Admin: everything. Admin: content, customers, settings. Staff: bookings and messages.</span>
+  <button class="btn btn--sm" id="add-btn" type="button"><i data-lucide="plus"></i> Add staff</button></div>
+<div class="table-wrap"><table class="table table--stack"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last login</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-staff.js') }}"></script>{% endblock %}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Admin{% endblock %} · {{ site.studio_name }} admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="app-body" data-role="{{ current_user.primary_role }}">
+  {% set active = self.nav_active()|trim %}
+  {% set is_admin = current_user.has_role('admin', 'super_admin') %}
+  <div class="app">
+    <aside class="app-sidebar" aria-label="Admin navigation">
+      <a class="brand" href="{{ url_for('admin.dashboard') }}"><span>{{ site.studio_name }}</span></a>
+      <nav class="side-nav">
+        <a href="{{ url_for('admin.dashboard') }}" class="{{ 'is-active' if active == 'dashboard' }}"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <div class="side-label">Operations</div>
+        <a href="{{ url_for('admin.bookings_page') }}" class="{{ 'is-active' if active == 'bookings' }}"><i data-lucide="calendar-check"></i><span>Bookings</span></a>
+        <a href="{{ url_for('admin.messages_page') }}" class="{{ 'is-active' if active == 'messages' }}"><i data-lucide="inbox"></i><span>Messages</span></a>
+        {% if is_admin %}
+        <a href="{{ url_for('admin.customers_page') }}" class="{{ 'is-active' if active == 'customers' }}"><i data-lucide="users"></i><span>Customers</span></a>
+        <div class="side-label">Content</div>
+        <a href="{{ url_for('admin.portfolio_page') }}" class="{{ 'is-active' if active == 'portfolio' }}"><i data-lucide="images"></i><span>Portfolio</span></a>
+        <a href="{{ url_for('admin.categories_page') }}" class="{{ 'is-active' if active == 'categories' }}"><i data-lucide="tags"></i><span>Categories</span></a>
+        <a href="{{ url_for('admin.services_page') }}" class="{{ 'is-active' if active == 'services' }}"><i data-lucide="armchair"></i><span>Services</span></a>
+        <a href="{{ url_for('admin.testimonials_page') }}" class="{{ 'is-active' if active == 'testimonials' }}"><i data-lucide="quote"></i><span>Testimonials</span></a>
+        <a href="{{ url_for('admin.inspiration_page') }}" class="{{ 'is-active' if active == 'inspiration' }}"><i data-lucide="sparkles"></i><span>Inspiration</span></a>
+        <a href="{{ url_for('admin.faqs_page') }}" class="{{ 'is-active' if active == 'faqs' }}"><i data-lucide="help-circle"></i><span>FAQs</span></a>
+        <a href="{{ url_for('admin.team_page') }}" class="{{ 'is-active' if active == 'team' }}"><i data-lucide="user-square"></i><span>Team</span></a>
+        <div class="side-label">System</div>
+        <a href="{{ url_for('admin.pricing_page') }}" class="{{ 'is-active' if active == 'pricing' }}"><i data-lucide="calculator"></i><span>Estimator pricing</span></a>
+        <a href="{{ url_for('admin.settings_page') }}" class="{{ 'is-active' if active == 'settings' }}"><i data-lucide="settings"></i><span>Settings</span></a>
+        <a href="{{ url_for('admin.logs_page') }}" class="{{ 'is-active' if active == 'logs' }}"><i data-lucide="scroll-text"></i><span>Activity log</span></a>
+        {% endif %}
+        {% if current_user.has_role('super_admin') %}
+        <a href="{{ url_for('admin.staff_page') }}" class="{{ 'is-active' if active == 'staff' }}"><i data-lucide="shield-check"></i><span>Staff &amp; roles</span></a>
+        {% endif %}
+      </nav>
+      <div class="side-foot side-nav">
+        <a href="{{ url_for('public.home') }}" target="_blank" rel="noopener"><i data-lucide="external-link"></i><span>View website</span></a>
+        <button type="button" data-logout="{{ url_for('admin.api_logout') }}"><i data-lucide="log-out"></i><span>Sign out</span></button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim"></div>
+    <div class="app-main">
+      <header class="app-top">
+        <div class="row">
+          <button class="icon-btn menu-btn-mobile" type="button" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <button class="icon-btn collapse-btn" type="button" aria-label="Collapse sidebar"><i data-lucide="panel-left"></i></button>
+          <h1>{% block heading %}Admin{% endblock %}</h1>
+        </div>
+        <div class="row">
+          <div class="bell"><button class="icon-btn" type="button" aria-label="Notifications"><i data-lucide="bell"></i></button><b class="dot-badge" hidden></b>
+            <div class="bell-panel"><ul class="list"></ul></div></div>
+          <div class="who">{{ current_user.full_name }}<br><span class="small">{{ current_user.primary_role|replace('_', ' ')|title }}</span></div>
+        </div>
+      </header>
+      <main class="app-content" id="main">{% block content %}{% endblock %}</main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="{{ url_for('static', filename='js/shell.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Budget estimator{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container">
+  <span class="eyebrow">Budget estimator</span><h1>What might it cost?</h1>
+  <p>Answer a few questions for an indicative range. It's a starting point for a conversation, not a quote.</p>
+</div></div>
+<section class="section"><div class="container grid-2" style="align-items:start">
+  <form id="estimate-form" novalidate>
+    <div class="form-grid">
+      <div class="field"><label for="property_type">Property type</label><select class="select" id="property_type" name="property_type" required></select></div>
+      <div class="field"><label for="size_sqft">Size (sq ft)</label><input class="input" id="size_sqft" name="size_sqft" type="number" min="100" max="100000" value="1200" required></div>
+      <div class="field"><label for="bedrooms">Bedrooms</label><input class="input" id="bedrooms" name="bedrooms" type="number" min="0" max="12" value="2" required></div>
+      <div class="field"><label for="kitchen">Kitchen</label><select class="select" id="kitchen" name="kitchen" required></select></div>
+      <div class="field"><label for="quality">Material quality</label><select class="select" id="quality" name="quality" required></select></div>
+      <div class="field"><label for="design">Design category</label><select class="select" id="design" name="design" required></select></div>
+    </div>
+    <button class="btn" type="submit">Calculate estimate</button>
+  </form>
+  <div id="estimate-out" aria-live="polite">
+    <div class="empty"><h3>Your estimate will appear here</h3><p>Fill in the form and press calculate.</p></div>
+  </div>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/estimator.js') }}"></script>{% endblock %}

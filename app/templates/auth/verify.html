@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Verify email{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card" style="text-align:center">
+  {% if success %}
+  <h1>Email confirmed</h1><p class="muted">Thanks, your email address is verified.</p>
+  <a class="btn" href="{{ url_for('customer.dashboard') }}">Go to my dashboard</a>
+  {% else %}
+  <h1>Couldn't verify</h1>
+  <p class="muted">{% if taken %}That email address is now used by another account.{% else %}This link is invalid or has expired. Sign in and ask for a new one from your dashboard.{% endif %}</p>
+  <a class="btn" href="{{ url_for('auth.login') }}">Sign in</a>
+  {% endif %}
+</div></div>
+{% endblock %}

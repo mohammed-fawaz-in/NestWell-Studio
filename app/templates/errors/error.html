@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}{% endblock %}
+{% block content %}
+<div class="error-page"><div>
+  <div class="code">{{ code }}</div>
+  <h1>{{ message }}</h1>
+  <p class="muted">If you think this is a mistake, <a href="{{ url_for('public.contact') }}">let us know</a>.</p>
+  <a class="btn" href="{{ url_for('public.home') }}">Back to home</a>
+</div></div>
+{% endblock %}

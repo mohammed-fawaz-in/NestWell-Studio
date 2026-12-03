@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Portfolio{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container">
+  <span class="eyebrow">Portfolio</span><h1>Selected projects</h1>
+  <p>Homes and workplaces we have designed. Filter by category or search by name and location.</p>
+</div></div>
+<section class="section" style="padding-top:var(--sp-5)">
+  <div class="container">
+    <div class="filter-bar">
+      <div class="chips" id="category-chips" role="group" aria-label="Filter by category">
+        <button class="chip is-active" type="button" data-category="all">All</button>
+        {% for c in categories %}<button class="chip" type="button" data-category="{{ c.slug }}">{{ c.name }}</button>{% endfor %}
+      </div>
+      <div class="search-box">
+        <i data-lucide="search"></i>
+        <input class="input" id="project-search" type="search" placeholder="Search projects" aria-label="Search projects" maxlength="80">
+      </div>
+    </div>
+    <div class="project-grid" id="project-grid" aria-live="polite"></div>
+    <div style="text-align:center;margin-top:var(--sp-6)"><button class="btn btn--ghost" id="load-more" type="button" hidden>Load more</button></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/portfolio.js') }}"></script>{% endblock %}

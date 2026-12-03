@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}Dashboard{% endblock %} · {{ site.studio_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="app-body" data-role="customer">
+  {% set active = self.nav_active()|trim %}
+  <div class="app">
+    <aside class="app-sidebar" aria-label="Account navigation">
+      <a class="brand" href="{{ url_for('public.home') }}"><span>{{ site.studio_name }}</span></a>
+      <nav class="side-nav">
+        <a href="{{ url_for('customer.dashboard') }}" class="{{ 'is-active' if active == 'overview' }}"><i data-lucide="layout-dashboard"></i><span>Overview</span></a>
+        <a href="{{ url_for('customer.bookings_page') }}" class="{{ 'is-active' if active == 'bookings' }}"><i data-lucide="calendar-check"></i><span>My bookings</span></a>
+        <a href="{{ url_for('customer.messages_page') }}" class="{{ 'is-active' if active == 'messages' }}"><i data-lucide="messages-square"></i><span>Messages</span><b class="dot-badge" id="nav-unread" hidden></b></a>
+        <a href="{{ url_for('customer.saved_page') }}" class="{{ 'is-active' if active == 'saved' }}"><i data-lucide="heart"></i><span>Saved projects</span></a>
+        <a href="{{ url_for('customer.notifications_page') }}" class="{{ 'is-active' if active == 'notifications' }}"><i data-lucide="bell"></i><span>Notifications</span></a>
+        <a href="{{ url_for('customer.profile_page') }}" class="{{ 'is-active' if active == 'profile' }}"><i data-lucide="user"></i><span>Profile</span></a>
+      </nav>
+      <div class="side-foot side-nav">
+        <a href="{{ url_for('bookings.book_page') }}"><i data-lucide="plus"></i><span>New booking</span></a>
+        <a href="{{ url_for('public.home') }}"><i data-lucide="arrow-left"></i><span>Back to website</span></a>
+        <button type="button" data-logout="{{ url_for('auth.api_logout') }}"><i data-lucide="log-out"></i><span>Sign out</span></button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim"></div>
+    <div class="app-main">
+      <header class="app-top">
+        <div class="row">
+          <button class="icon-btn menu-btn-mobile" type="button" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <button class="icon-btn collapse-btn" type="button" aria-label="Collapse sidebar"><i data-lucide="panel-left"></i></button>
+          <h1>{% block heading %}Dashboard{% endblock %}</h1>
+        </div>
+        <div class="who">{{ current_user.full_name }}<br><span class="small">{{ current_user.email }}</span></div>
+      </header>
+      <main class="app-content" id="main">{% block content %}{% endblock %}</main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="{{ url_for('static', filename='js/shell.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

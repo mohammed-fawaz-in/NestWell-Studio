@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+instance/
+.pytest_cache/
+venv/
+.venv/
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+logs/
+*.zip
+.DS_Store
+*.db
+*.sqlite3

@@ -1,0 +1,9 @@
+{% extends "admin/layout.html" %}
+{% block title %}FAQs{% endblock %}
+{% block nav_active %}faqs{% endblock %}
+{% block heading %}FAQs{% endblock %}
+{% block content %}
+{% set cfg = {"name": "faqs", "api": "/api/admin/faqs", "singular": "question", "intro": "Shown as an accordion on the FAQ page.", "columns": [{"key": "question", "label": "Question", "type": "text"}, {"key": "sort_order", "label": "Order", "type": "text"}, {"key": "is_published", "label": "Status", "type": "published"}], "fields": [{"name": "question", "label": "Question", "type": "text", "required": true}, {"name": "answer", "label": "Answer", "type": "textarea", "required": true}, {"name": "sort_order", "label": "Display order", "type": "number", "required": false}, {"name": "is_published", "label": "Published", "type": "checkbox", "required": false, "default": true}], "image": none} %}
+{% include "admin/_resource.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-resource.js') }}"></script>{% endblock %}

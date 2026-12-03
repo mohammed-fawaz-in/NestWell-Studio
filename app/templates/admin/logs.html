@@ -1,0 +1,10 @@
+{% extends "admin/layout.html" %}
+{% block title %}Activity log{% endblock %}
+{% block nav_active %}logs{% endblock %}
+{% block heading %}Activity log{% endblock %}
+{% block content %}
+<div class="toolbar"><input class="input grow" id="q" type="search" placeholder="Search detail or email" aria-label="Search log">
+  <select class="select" id="action" aria-label="Action"><option value="">All actions</option></select></div>
+<div class="table-wrap"><table class="table table--stack"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead><tbody id="rows"></tbody></table><div class="pager" id="pager"></div></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-logs.js') }}"></script>{% endblock %}

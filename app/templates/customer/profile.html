@@ -1,0 +1,35 @@
+{% extends "customer/layout.html" %}
+{% block title %}Profile{% endblock %}
+{% block nav_active %}profile{% endblock %}
+{% block heading %}Profile{% endblock %}
+{% block content %}
+<div class="panels">
+  <div class="panel"><div class="panel-head"><h2>Your details</h2></div><div class="panel-body">
+    <form id="profile-form" novalidate>
+      <div class="field"><label for="full_name">Full name</label><input class="input" id="full_name" name="full_name" maxlength="120" required value="{{ current_user.full_name }}"></div>
+      <div class="field"><label for="phone">Phone</label><input class="input" id="phone" name="phone" type="tel" maxlength="20" value="{{ current_user.phone or '' }}"></div>
+      <div class="field"><label for="bio">About you</label><textarea class="textarea" id="bio" name="bio" maxlength="500" placeholder="Anything that helps us, such as the kind of home you have">{{ current_user.bio or '' }}</textarea></div>
+      <button class="btn" type="submit">Save profile</button>
+    </form></div></div>
+  <div class="stack">
+    <div class="panel"><div class="panel-head"><h2>Email address</h2>
+      {% if current_user.email_verified %}<span class="badge badge--confirmed">Verified</span>{% else %}<span class="badge badge--pending">Not verified</span>{% endif %}</div>
+      <div class="panel-body">
+        <p>Current email: <strong>{{ current_user.email }}</strong></p>
+        {% if not current_user.email_verified %}<p><button class="btn btn--ghost btn--sm" id="resend" type="button">Resend verification email</button></p>{% endif %}
+        <form id="email-form" novalidate>
+          <div class="field"><label for="new_email">New email</label><input class="input" id="new_email" name="new_email" type="email" maxlength="254">
+            <div class="field-help">We send a link to the new address. Your email only changes once you open it.</div></div>
+          <button class="btn btn--ghost" type="submit">Change email</button>
+        </form></div></div>
+    <div class="panel"><div class="panel-head"><h2>Password</h2></div><div class="panel-body">
+      <form id="password-form" novalidate>
+        <div class="field"><label for="current_password">Current password</label><input class="input" id="current_password" name="current_password" type="password" autocomplete="current-password"></div>
+        <div class="field"><label for="new_password">New password</label><input class="input" id="new_password" name="new_password" type="password" autocomplete="new-password"></div>
+        <div class="field"><label for="confirm_password">Confirm new password</label><input class="input" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password"></div>
+        <button class="btn btn--ghost" type="submit">Update password</button>
+      </form></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/account-profile.js') }}"></script>{% endblock %}

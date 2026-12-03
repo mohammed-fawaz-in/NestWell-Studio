@@ -1,0 +1,12 @@
+{% extends "customer/layout.html" %}
+{% block title %}My bookings{% endblock %}
+{% block nav_active %}bookings{% endblock %}
+{% block heading %}My bookings{% endblock %}
+{% block content %}
+<div class="toolbar row--between"><span class="muted">Every consultation you've booked while signed in.</span>
+  <a class="btn btn--sm" href="{{ url_for('bookings.book_page') }}">New booking</a></div>
+<div class="table-wrap"><table class="table table--stack">
+  <thead><tr><th>Reference</th><th>Service</th><th>Appointment</th><th>Status</th><th></th></tr></thead>
+  <tbody id="rows"></tbody></table></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/account-bookings.js') }}"></script>{% endblock %}

@@ -1,0 +1,45 @@
+{% macro project_card(p, saved=()) %}
+<article class="project-card-wrap reveal">
+  <button class="save-btn {{ 'is-saved' if p.id in saved }}" type="button" data-save="{{ p.id }}" aria-label="Save {{ p.title }}" aria-pressed="{{ 'true' if p.id in saved else 'false' }}"><i data-lucide="heart"></i></button>
+  <a class="project-card" href="{{ url_for('public.project_detail', slug=p.slug) }}">
+    <div class="project-card__media"><img src="{{ p.cover|upload }}" alt="{{ p.title }}" loading="lazy" width="800" height="1000"></div>
+    <div class="project-card__body">
+      <h3>{{ p.title }}</h3>
+      <div class="project-card__meta">{{ p.location or '' }}{% if p.categories %} · {{ p.categories|map(attribute='name')|join(', ') }}{% endif %}</div>
+    </div>
+  </a>
+</article>
+{% endmacro %}
+
+{% macro compare(before, after, label) %}
+<div class="compare" data-compare>
+  <img src="{{ after|upload }}" alt="{{ label }} after" loading="lazy">
+  <img class="compare__before" src="{{ before|upload }}" alt="{{ label }} before" loading="lazy">
+  <span class="compare__tag compare__tag--before">Before</span>
+  <span class="compare__tag compare__tag--after">After</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+  <div class="compare__handle"></div>
+</div>
+{% endmacro %}
+
+{% macro enquiry_form(id='enquiry-form') %}
+<form id="{{ id }}" data-enquiry-form novalidate>
+  <div class="form-grid">
+    <div class="field"><label for="{{ id }}-name">Name <span class="muted">(optional)</span></label>
+      <input class="input" id="{{ id }}-name" name="name" autocomplete="name" maxlength="120"
+        value="{{ current_user.full_name if current_user.is_authenticated and current_user.is_customer }}"></div>
+    <div class="field"><label for="{{ id }}-email">Email <span class="req">*</span></label>
+      <input class="input" id="{{ id }}-email" name="email" type="email" autocomplete="email" required maxlength="254"
+        value="{{ current_user.email if current_user.is_authenticated and current_user.is_customer }}"></div>
+    <div class="field"><label for="{{ id }}-phone">Phone <span class="muted">(optional)</span></label>
+      <input class="input" id="{{ id }}-phone" name="phone" type="tel" autocomplete="tel" maxlength="20"></div>
+    <div class="field"><label for="{{ id }}-subject">Subject <span class="muted">(optional)</span></label>
+      <input class="input" id="{{ id }}-subject" name="subject" maxlength="200"></div>
+    <div class="field full"><label for="{{ id }}-message">Message <span class="req">*</span></label>
+      <textarea class="textarea" id="{{ id }}-message" name="message" required minlength="10" maxlength="4000" placeholder="Tell us about your space and what you have in mind"></textarea></div>
+  </div>
+  <div class="honeypot" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn" type="submit">Send message</button>
+  <p class="field-help" style="margin-top:.75rem">No account needed. We reply by email.</p>
+</form>
+{% endmacro %}

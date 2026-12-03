@@ -1,0 +1,9 @@
+{% extends "admin/layout.html" %}
+{% block title %}Categories{% endblock %}
+{% block nav_active %}categories{% endblock %}
+{% block heading %}Categories{% endblock %}
+{% block content %}
+{% set cfg = {"name": "categories", "api": "/api/admin/categories", "singular": "category", "intro": "Used to filter portfolio projects. Deleting a category removes it from projects too.", "columns": [{"key": "name", "label": "Name", "type": "text"}, {"key": "slug", "label": "Slug", "type": "text"}, {"key": "sort_order", "label": "Order", "type": "text"}], "fields": [{"name": "name", "label": "Name", "type": "text", "required": true}, {"name": "sort_order", "label": "Display order", "type": "number", "required": false}], "image": none} %}
+{% include "admin/_resource.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-resource.js') }}"></script>{% endblock %}

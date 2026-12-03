@@ -1,0 +1,8 @@
+{% extends "customer/layout.html" %}
+{% block title %}Overview{% endblock %}
+{% block nav_active %}overview{% endblock %}
+{% block heading %}Overview{% endblock %}
+{% block content %}
+<div id="dash"><div class="skeleton" style="height:12rem"></div></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/account-dashboard.js') }}"></script>{% endblock %}

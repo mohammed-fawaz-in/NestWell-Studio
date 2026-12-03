@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}{{ site.studio_name }}{% endblock %}{% if self.title()|trim != site.studio_name %} · {{ site.studio_name }}{% endif %}</title>
+  <meta name="description" content="{% block description %}{{ site.tagline }}{% endblock %}">
+  <meta name="theme-color" content="#f5f6f4">
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.studio_name }}">
+  <meta property="og:title" content="{% block og_title %}{{ site.studio_name }}{% endblock %}">
+  <meta property="og:description" content="{{ self.description() }}">
+  {% block og_image %}{% endblock %}
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}" data-role="{{ 'customer' if current_user.is_authenticated and current_user.is_customer else '' }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% set path = request.path %}
+  <header class="site-header">
+    <div class="container--wide nav">
+      <a class="brand" href="{{ url_for('public.home') }}" aria-label="{{ site.studio_name }} home">
+        {% if site.logo %}<img src="{{ site.logo|upload }}" alt="">{% endif %}<span>{{ site.studio_name }}</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="{{ url_for('public.portfolio') }}" class="{{ 'is-active' if path.startswith('/portfolio') }}">Portfolio</a></li>
+        <li><a href="{{ url_for('public.services') }}" class="{{ 'is-active' if path.startswith('/services') }}">Services</a></li>
+        <li><a href="{{ url_for('public.inspiration') }}" class="{{ 'is-active' if path.startswith('/inspiration') }}">Inspiration</a></li>
+        <li><a href="{{ url_for('public.about') }}" class="{{ 'is-active' if path == '/about' }}">About</a></li>
+        <li><a href="{{ url_for('public.contact') }}" class="{{ 'is-active' if path == '/contact' }}">Contact</a></li>
+        {% if not (current_user.is_authenticated and current_user.is_customer) %}<li class="only-mobile"><a href="{{ url_for('auth.login') }}">Sign in</a></li>{% endif %}
+      </ul>
+      <div class="nav-actions">
+        {% if current_user.is_authenticated and current_user.is_customer %}
+          <a class="nav-bell" href="{{ url_for('customer.notifications_page') }}" aria-label="Notifications">
+            <i data-lucide="bell"></i><span class="dot-badge" data-bell-count {{ 'hidden' if not unread_notifications }}>{{ unread_notifications }}</span>
+          </a>
+          <div class="user-menu">
+            <button class="btn btn--ghost user-menu__btn" type="button" aria-haspopup="true">{{ current_user.first_name }}</button>
+            <div class="user-menu__panel">
+              <a href="{{ url_for('customer.dashboard') }}">My dashboard</a>
+              <a href="{{ url_for('customer.bookings_page') }}">My bookings</a>
+              <a href="{{ url_for('customer.messages_page') }}">Messages</a>
+              <button type="button" data-logout="{{ url_for('auth.api_logout') }}">Sign out</button>
+            </div>
+          </div>
+        {% elif current_user.is_authenticated %}
+          <a class="btn btn--ghost" href="{{ url_for('admin.dashboard') }}">Admin</a>
+        {% else %}
+          <a class="btn btn--ghost nav-signin" href="{{ url_for('auth.login') }}">Sign in</a>
+        {% endif %}
+        <a class="btn" href="{{ url_for('bookings.book_page') }}">Book<span class="btn-label-long">&nbsp;consultation</span></a>
+        <button class="theme-toggle" type="button" aria-label="Switch light or dark theme" data-theme-toggle><i data-lucide="moon"></i></button>
+        <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="{{ url_for('public.home') }}"><span>{{ site.studio_name }}</span></a>
+        <p>{{ site.footer_text }}</p>
+        <ul class="social" style="color:inherit">
+          {% for key, label in [('instagram_url','Instagram'),('facebook_url','Facebook'),('pinterest_url','Pinterest'),('linkedin_url','LinkedIn')] %}
+            {% if site[key] %}<li><a href="{{ site[key] }}" target="_blank" rel="noopener noreferrer">{{ label }}</a></li>{% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="{{ url_for('public.about') }}">About</a></li>
+          <li><a href="{{ url_for('public.portfolio') }}">Portfolio</a></li>
+          <li><a href="{{ url_for('public.services') }}">Services</a></li>
+          <li><a href="{{ url_for('public.faq') }}">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Plan a project</h4>
+        <ul>
+          <li><a href="{{ url_for('bookings.book_page') }}">Book a consultation</a></li>
+          <li><a href="{{ url_for('public.estimator') }}">Budget estimator</a></li>
+          <li><a href="{{ url_for('public.track') }}">Track a booking</a></li>
+          <li><a href="{{ url_for('public.inspiration') }}">Inspiration</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>{{ site.address }}</li>
+          <li><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>
+          <li>{{ site.contact_phone }}</li>
+          <li>{{ site.working_hours }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-base">
+      <span>© {{ year }} {{ site.studio_name }}</span>
+      <a href="{{ url_for('admin.login') }}">Staff login</a>
+    </div>
+  </footer>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="fab-stack">
+    {% set wa = (site.whatsapp_number or '')|replace('+','')|replace(' ','')|replace('-','') %}
+    {% if wa %}<a class="fab fab--wa" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i data-lucide="message-circle"></i><span>WhatsApp</span></a>{% endif %}
+    <button class="fab fab--top" type="button" aria-label="Back to top" data-to-top><i data-lucide="arrow-up"></i></button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

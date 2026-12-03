@@ -1,0 +1,9 @@
+{% extends "admin/layout.html" %}
+{% block title %}Team{% endblock %}
+{% block nav_active %}team{% endblock %}
+{% block heading %}Team{% endblock %}
+{% block content %}
+{% set cfg = {"name": "team", "api": "/api/admin/team", "singular": "team member", "intro": "Shown on the About page.", "columns": [{"key": "photo", "label": "Photo", "type": "image"}, {"key": "name", "label": "Name", "type": "text"}, {"key": "role_title", "label": "Role", "type": "text"}, {"key": "is_published", "label": "Status", "type": "published"}], "fields": [{"name": "name", "label": "Name", "type": "text", "required": true}, {"name": "role_title", "label": "Role", "type": "text", "required": false}, {"name": "bio", "label": "Short bio", "type": "textarea", "required": false}, {"name": "sort_order", "label": "Display order", "type": "number", "required": false}, {"name": "is_published", "label": "Published", "type": "checkbox", "required": false, "default": true}], "image": {"field": "photo", "label": "Photo"}} %}
+{% include "admin/_resource.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-resource.js') }}"></script>{% endblock %}

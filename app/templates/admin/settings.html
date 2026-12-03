@@ -1,0 +1,55 @@
+{% extends "admin/layout.html" %}
+{% block title %}Settings{% endblock %}
+{% block nav_active %}settings{% endblock %}
+{% block heading %}Website settings{% endblock %}
+{% block content %}
+<form id="settings-form" class="settings-grid" novalidate>
+  <fieldset class="fieldset"><legend>Studio</legend>
+    <div class="form-grid">
+      <div class="field"><label for="studio_name">Studio name</label><input class="input" id="studio_name" name="studio_name" maxlength="80"></div>
+      <div class="field"><label for="tagline">Tagline</label><input class="input" id="tagline" name="tagline" maxlength="160"></div>
+      <div class="field full"><label>Logo</label><div class="row"><img class="logo-preview" id="logo-preview" alt="" hidden><input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp"><button class="btn btn--ghost btn--sm" id="logo-upload" type="button">Upload logo</button></div></div>
+    </div></fieldset>
+  <fieldset class="fieldset"><legend>Contact details</legend>
+    <div class="form-grid">
+      <div class="field"><label for="contact_email">Email</label><input class="input" id="contact_email" name="contact_email" type="email"></div>
+      <div class="field"><label for="contact_phone">Phone</label><input class="input" id="contact_phone" name="contact_phone"></div>
+      <div class="field"><label for="whatsapp_number">WhatsApp number (with country code)</label><input class="input" id="whatsapp_number" name="whatsapp_number" inputmode="tel" placeholder="919876543210"><span class="hint">Shows a chat button on the site. Leave empty to hide it.</span></div>
+      <div class="field full"><label for="address">Address</label><input class="input" id="address" name="address" maxlength="300"></div>
+      <div class="field"><label for="working_hours">Working hours</label><input class="input" id="working_hours" name="working_hours" maxlength="200"></div>
+      <div class="field"><label for="map_embed_url">Google Maps embed link</label><input class="input" id="map_embed_url" name="map_embed_url" placeholder="https://www.google.com/maps/embed?..."></div>
+    </div></fieldset>
+  <fieldset class="fieldset"><legend>Social links</legend>
+    <div class="form-grid">
+      <div class="field"><label for="instagram_url">Instagram</label><input class="input" id="instagram_url" name="instagram_url" placeholder="https://"></div>
+      <div class="field"><label for="facebook_url">Facebook</label><input class="input" id="facebook_url" name="facebook_url" placeholder="https://"></div>
+      <div class="field"><label for="pinterest_url">Pinterest</label><input class="input" id="pinterest_url" name="pinterest_url" placeholder="https://"></div>
+      <div class="field"><label for="linkedin_url">LinkedIn</label><input class="input" id="linkedin_url" name="linkedin_url" placeholder="https://"></div>
+    </div></fieldset>
+  <fieldset class="fieldset"><legend>Home page and footer</legend>
+    <div class="field"><label for="hero_headline">Hero headline</label><input class="input" id="hero_headline" name="hero_headline" maxlength="200"></div>
+    <div class="field"><label for="hero_subtext">Hero text</label><textarea class="textarea" id="hero_subtext" name="hero_subtext" maxlength="500"></textarea></div>
+    <div class="field"><label for="philosophy_text">Philosophy</label><textarea class="textarea" id="philosophy_text" name="philosophy_text" maxlength="1000"></textarea></div>
+    <div class="field"><label for="footer_text">Footer text</label><input class="input" id="footer_text" name="footer_text" maxlength="300"></div>
+  </fieldset>
+  <fieldset class="fieldset"><legend>About page</legend>
+    <div class="field"><label for="about_story">Studio story</label><textarea class="textarea" id="about_story" name="about_story" maxlength="2000"></textarea></div>
+    <div class="form-grid"><div class="field"><label for="mission">Mission</label><textarea class="textarea" id="mission" name="mission" maxlength="600"></textarea></div>
+      <div class="field"><label for="vision">Vision</label><textarea class="textarea" id="vision" name="vision" maxlength="600"></textarea></div>
+      <div class="field"><label for="stat_years">Years of practice</label><input class="input" id="stat_years" name="stat_years" inputmode="numeric"></div>
+      <div class="field"><label for="stat_projects">Projects delivered</label><input class="input" id="stat_projects" name="stat_projects" inputmode="numeric"></div>
+      <div class="field"><label for="stat_clients">Clients</label><input class="input" id="stat_clients" name="stat_clients" inputmode="numeric"></div>
+      <div class="field"><label for="stat_awards">Awards</label><input class="input" id="stat_awards" name="stat_awards" inputmode="numeric"></div></div></fieldset>
+  <fieldset class="fieldset"><legend>Booking rules</legend>
+    <div class="form-grid">
+      <div class="field"><label for="booking_slot_times">Appointment times</label><input class="input" id="booking_slot_times" name="booking_slot_times"><div class="field-help">24-hour, comma separated. e.g. 10:00,11:30,14:00</div></div>
+      <div class="field"><label for="booking_closed_weekdays">Closed weekdays</label><input class="input" id="booking_closed_weekdays" name="booking_closed_weekdays"><div class="field-help">0 = Monday … 6 = Sunday, comma separated</div></div>
+      <div class="field"><label for="booking_days_ahead">Bookable days ahead</label><input class="input" id="booking_days_ahead" name="booking_days_ahead" inputmode="numeric"></div>
+      <div class="field"><label for="booking_min_notice_days">Minimum notice (days)</label><input class="input" id="booking_min_notice_days" name="booking_min_notice_days" inputmode="numeric"></div>
+      <div class="field"><label for="studio_timezone">Timezone</label><input class="input" id="studio_timezone" name="studio_timezone"></div>
+      <div class="field"><label for="currency_symbol">Currency symbol</label><input class="input" id="currency_symbol" name="currency_symbol" maxlength="4"></div>
+    </div></fieldset>
+  <div><button class="btn" type="submit">Save settings</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-settings.js') }}"></script>{% endblock %}

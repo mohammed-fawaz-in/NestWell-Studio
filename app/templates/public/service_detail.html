@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ service.name }}{% endblock %}
+{% block description %}{{ service.short_description }}{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container">
+  <a class="link-arrow" href="{{ url_for('public.services') }}"><i data-lucide="arrow-left"></i> All services</a>
+  <h1 style="margin-top:var(--sp-4)">{{ service.name }}</h1>
+  <p>{{ service.short_description }}</p>
+</div></div>
+<section class="section"><div class="container grid-2" style="align-items:start">
+  <div class="media-frame" style="aspect-ratio:4/3"><img src="{{ service.image|upload }}" alt="{{ service.name }}"></div>
+  <div>
+    {% for para in (service.description or '').split('\n\n') if para.strip() %}<p class="prose muted">{{ para }}</p>{% endfor %}
+    <a class="btn" href="{{ url_for('bookings.book_page', service=service.id) }}">Book this service</a>
+  </div>
+</div></section>
+{% if others %}
+<section class="section section--tint"><div class="container">
+  <div class="section-head"><h2>Other services</h2></div>
+  <div class="service-list">{% for s in others %}
+    <a class="service-row" href="{{ url_for('public.service_detail', slug=s.slug) }}"><span class="num">{{ '%02d'|format(loop.index) }}</span>
+    <div><h3>{{ s.name }}</h3><p>{{ s.short_description }}</p></div><i data-lucide="arrow-up-right"></i></a>{% endfor %}</div>
+</div></section>
+{% endif %}
+{% endblock %}

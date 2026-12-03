@@ -1,0 +1,11 @@
+{% extends "admin/layout.html" %}
+{% block title %}Portfolio{% endblock %}
+{% block nav_active %}portfolio{% endblock %}
+{% block heading %}Portfolio{% endblock %}
+{% block content %}
+<div class="toolbar"><input class="input grow" id="q" type="search" placeholder="Search projects" aria-label="Search projects">
+  <select class="select" id="state" aria-label="State"><option value="">All</option><option value="published">Published</option><option value="draft">Drafts</option></select>
+  <button class="btn btn--sm" id="add-btn" type="button"><i data-lucide="plus"></i> New project</button></div>
+<div class="table-wrap"><table class="table table--stack"><thead><tr><th></th><th>Project</th><th>Categories</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="pager" id="pager"></div></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-portfolio.js') }}"></script>{% endblock %}

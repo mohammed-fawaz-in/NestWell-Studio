@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container">
+  <span class="eyebrow">The studio</span>
+  <h1>Thoughtful interiors, made by a small team.</h1>
+  <p>{{ site.about_story }}</p>
+</div></div>
+
+<section class="section">
+  <div class="container grid-2">
+    <div class="reveal"><span class="eyebrow">Design philosophy</span><h2>Edit, then edit again.</h2>
+      <div class="prose"><p>{{ site.philosophy_text }}</p></div></div>
+    <div class="reveal">
+      <div class="stack">
+        <div><span class="eyebrow">Mission</span><p class="prose" style="margin:0">{{ site.mission }}</p></div>
+        <div><span class="eyebrow">Vision</span><p class="prose" style="margin:0">{{ site.vision }}</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container stats">
+    <div class="stat reveal"><strong><span data-count="{{ site.stat_years }}">{{ site.stat_years }}</span>+</strong><span>Years of practice</span></div>
+    <div class="stat reveal"><strong><span data-count="{{ site.stat_projects }}">{{ site.stat_projects }}</span>+</strong><span>Projects delivered</span></div>
+    <div class="stat reveal"><strong><span data-count="{{ site.stat_clients }}">{{ site.stat_clients }}</span>+</strong><span>Happy clients</span></div>
+    <div class="stat reveal"><strong><span data-count="{{ site.stat_awards }}">{{ site.stat_awards }}</span></strong><span>Design awards</span></div>
+  </div>
+</section>
+
+{% if team %}
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">People</span><h2>The team</h2></div></div>
+    <div class="grid-3">
+      {% for m in team %}
+      <article class="team-card reveal">
+        {% if m.photo %}<img src="{{ m.photo|upload }}" alt="{{ m.name }}" loading="lazy">
+        {% else %}<div class="team-card__initials" aria-hidden="true">{{ m.name[:1] }}</div>{% endif %}
+        <h3>{{ m.name }}</h3><span class="role">{{ m.role_title }}</span><p class="muted small">{{ m.bio }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">Working process</span><h2>From first call to handover</h2></div></div>
+    <div class="process">
+      <div class="step reveal"><h3>Consult</h3><p>A first conversation about the space, budget and timeline.</p></div>
+      <div class="step reveal"><h3>Concept</h3><p>Layouts, mood and materials, refined with you.</p></div>
+      <div class="step reveal"><h3>Construct</h3><p>Drawings, vendors and site supervision, reported weekly.</p></div>
+      <div class="step reveal"><h3>Complete</h3><p>Final styling, snagging and a handover walkthrough.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container--narrow" style="text-align:center">
+    <h2 class="reveal">Let's talk about your space.</h2>
+    <a class="btn reveal" href="{{ url_for('bookings.book_page') }}">Book a consultation</a>
+  </div>
+</section>
+{% endblock %}

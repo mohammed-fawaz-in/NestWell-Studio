@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card">
+  <h1>Create your account</h1>
+  <p class="muted">Track bookings, message the studio and save projects you like. You can still book and enquire without an account.</p>
+  <form data-auth="register" novalidate>
+    <div class="field"><label for="full_name">Full name</label><input class="input" id="full_name" name="full_name" autocomplete="name" maxlength="120" required></div>
+    <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+    <div class="field"><label for="phone">Phone <span class="muted">(optional)</span></label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20"></div>
+    <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="new-password" required>
+      <div class="field-help">At least 8 characters, with a letter and a number.</div></div>
+    <div class="field"><label for="confirm_password">Confirm password</label><input class="input" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required></div>
+    <div class="honeypot" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn btn--block" type="submit">Create account</button>
+  </form>
+  <p class="alt">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</div></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/auth.js') }}"></script>{% endblock %}

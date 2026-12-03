@@ -1,0 +1,9 @@
+{% extends "admin/layout.html" %}
+{% block title %}Services{% endblock %}
+{% block nav_active %}services{% endblock %}
+{% block heading %}Services{% endblock %}
+{% block content %}
+{% set cfg = {"name": "services", "api": "/api/admin/services", "singular": "service", "intro": "Shown on the website and in the booking form.", "columns": [{"key": "image", "label": "Image", "type": "image"}, {"key": "name", "label": "Name", "type": "text"}, {"key": "short_description", "label": "Summary", "type": "text"}, {"key": "is_active", "label": "Status", "type": "active"}], "fields": [{"name": "name", "label": "Name", "type": "text", "required": true}, {"name": "short_description", "label": "Short summary", "type": "text", "required": false}, {"name": "description", "label": "Description", "type": "textarea", "required": false}, {"name": "sort_order", "label": "Display order", "type": "number", "required": false}, {"name": "is_active", "label": "Active (visible and bookable)", "type": "checkbox", "required": false, "default": true}], "image": {"field": "image", "label": "Image"}} %}
+{% include "admin/_resource.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-resource.js') }}"></script>{% endblock %}

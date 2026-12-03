@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Track a booking{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container">
+  <span class="eyebrow">Booking status</span><h1>Track your booking</h1>
+  <p>Enter the reference from your confirmation email and the email address you booked with.</p>
+</div></div>
+<section class="section"><div class="container--narrow">
+  <form id="track-form" novalidate>
+    <div class="form-grid">
+      <div class="field"><label for="reference">Booking reference</label><input class="input" id="reference" name="reference" placeholder="BK-XXXXXXXX" maxlength="20" required value="{{ request.args.get('ref', '')[:20] }}"></div>
+      <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" required></div>
+    </div>
+    <button class="btn" type="submit">Find booking</button>
+  </form>
+  <div id="track-out" style="margin-top:var(--sp-6)" aria-live="polite"></div>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/track.js') }}"></script>{% endblock %}

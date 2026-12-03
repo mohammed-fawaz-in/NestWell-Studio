@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import project_card, compare, enquiry_form with context %}
+{% block title %}{{ site.studio_name }}{% endblock %}
+{% block description %}{{ site.hero_subtext }}{% endblock %}
+{% block body_class %}has-hero{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <img class="hero__img" src="{{ (featured[0].cover if featured else None)|upload }}" alt="" fetchpriority="high">
+  <div class="container--wide hero__content">
+    <span class="eyebrow">{{ site.tagline }}</span>
+    <h1>{{ site.hero_headline }}</h1>
+    <p>{{ site.hero_subtext }}</p>
+    <div class="hero__ctas">
+      <a class="btn btn--light" href="{{ url_for('public.portfolio') }}">Explore projects</a>
+      <a class="btn btn--ghost" href="{{ url_for('bookings.book_page') }}">Book consultation</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Selected work</span><h2>Featured projects</h2></div>
+      <a class="link-arrow" href="{{ url_for('public.portfolio') }}">All projects <i data-lucide="arrow-right"></i></a>
+    </div>
+    {% if featured %}
+    <div class="project-grid">{% for p in featured[:3] %}{{ project_card(p, saved) }}{% endfor %}</div>
+    {% else %}
+    <div class="empty"><h3>Projects coming soon</h3><p>Add projects in the admin panel and they will show up here.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">What we do</span><h2>Services</h2></div>
+      <a class="link-arrow" href="{{ url_for('public.services') }}">All services <i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="service-list">
+      {% for s in services %}
+      <a class="service-row reveal" href="{{ url_for('public.service_detail', slug=s.slug) }}">
+        <span class="num">{{ '%02d'|format(loop.index) }}</span>
+        <div><h3>{{ s.name }}</h3><p>{{ s.short_description }}</p></div>
+        <i data-lucide="arrow-up-right"></i>
+      </a>
+      {% else %}
+      <div class="empty"><p>No services published yet.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <div class="reveal">
+      <span class="eyebrow">Philosophy</span>
+      <h2>Quiet, considered, built to last.</h2>
+      <div class="prose"><p>{{ site.philosophy_text }}</p></div>
+      <a class="link-arrow" href="{{ url_for('public.about') }}">About the studio <i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="media-frame reveal" style="aspect-ratio:4/5">
+      <img src="{{ (featured[1].cover if featured|length > 1 else None)|upload }}" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">How we work</span><h2>Our design process</h2></div></div>
+    <div class="process">
+      <div class="step reveal"><h3>Discover</h3><p>We visit the space, listen to how you live or work, and agree a brief and budget in writing.</p></div>
+      <div class="step reveal"><h3>Design</h3><p>Concepts, layouts and material boards. You see everything on paper before anything is built.</p></div>
+      <div class="step reveal"><h3>Develop</h3><p>Detailed drawings, itemised costs and a dated schedule, with vendors confirmed.</p></div>
+      <div class="step reveal"><h3>Deliver</h3><p>We manage the site, check quality at each stage, and hand over a finished, styled space.</p></div>
+    </div>
+  </div>
+</section>
+
+{% if ba_project %}
+<section class="section">
+  <div class="container grid-2">
+    <div class="reveal">
+      <span class="eyebrow">Transformation</span>
+      <h2>{{ ba_project.title }}</h2>
+      <p class="muted prose">Drag the handle to see the space before and after.</p>
+      <a class="link-arrow" href="{{ url_for('public.project_detail', slug=ba_project.slug) }}">View the project <i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="reveal">{{ compare(ba_project.before_image.filename, ba_project.after_image.filename, ba_project.title) }}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if testimonials %}
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">Kind words</span><h2>Client testimonials</h2></div></div>
+    <div class="testimonials">
+      {% for t in testimonials[:3] %}
+      <figure class="testimonial reveal" style="margin:0">
+        <div class="stars" aria-label="{{ t.rating }} out of 5">{{ '★' * t.rating }}</div>
+        <blockquote>“{{ t.content }}”</blockquote>
+        <cite>{{ t.author_name }}{% if t.author_title %}, {{ t.author_title }}{% endif %}</cite>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Tell us about your space.</h2>
+      <ul class="info-list">
+        <li><strong>Email</strong><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>
+        <li><strong>Phone</strong><span>{{ site.contact_phone }}</span></li>
+        <li><strong>Studio</strong><span>{{ site.address }}</span></li>
+        <li><strong>Hours</strong><span>{{ site.working_hours }}</span></li>
+      </ul>
+      <a class="btn btn--ghost" href="{{ url_for('bookings.book_page') }}">Prefer a call? Book a consultation</a>
+    </div>
+    <div class="reveal" id="enquiry-wrap">{{ enquiry_form('home-enquiry') }}</div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/enquiry.js') }}"></script>{% endblock %}

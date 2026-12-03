@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Forgot password{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card">
+  <h1>Reset your password</h1>
+  <p class="muted">Enter your email and we'll send a reset link if there's an account for it.</p>
+  <form data-auth="forgot" novalidate>
+    <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+    <button class="btn btn--block" type="submit">Send reset link</button>
+  </form>
+  <p class="alt"><a href="{{ url_for('auth.login') }}">Back to sign in</a></p>
+</div></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/auth.js') }}"></script>{% endblock %}

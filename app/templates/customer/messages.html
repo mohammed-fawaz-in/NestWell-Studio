@@ -1,0 +1,14 @@
+{% extends "customer/layout.html" %}
+{% block title %}Messages{% endblock %}
+{% block nav_active %}messages{% endblock %}
+{% block heading %}Messages{% endblock %}
+{% block content %}
+<div class="inbox" id="inbox">
+  <div class="inbox-list">
+    <div class="inbox-filters"><button class="btn btn--sm" id="new-convo" type="button"><i data-lucide="pen-square"></i> New message</button></div>
+    <div id="convo-list"></div>
+  </div>
+  <div class="inbox-thread" id="thread"><div class="thread-empty">Select a conversation or start a new one.</div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/account-messages.js') }}"></script>{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Inspiration{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container">
+  <span class="eyebrow">Inspiration</span><h1>Ideas worth saving.</h1>
+  <p>Browse rooms, styles and colours. Filter to find what suits your space.</p>
+</div></div>
+<section class="section" style="padding-top:var(--sp-2)"><div class="container">
+  <div class="filters">
+    <div class="field"><label for="f-q">Search</label><input class="input" id="f-q" type="search" placeholder="e.g. oak" maxlength="80"></div>
+    <div class="field"><label for="f-room">Room</label><select class="select" id="f-room"><option value="">All rooms</option></select></div>
+    <div class="field"><label for="f-style">Style</label><select class="select" id="f-style"><option value="">All styles</option></select></div>
+    <div class="field"><label for="f-color">Colour</label><select class="select" id="f-color"><option value="">All colours</option></select></div>
+    <div class="field"><label for="f-category">Category</label><select class="select" id="f-category"><option value="">All categories</option></select></div>
+  </div>
+  <div class="masonry" id="inspo-grid" aria-live="polite"></div>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/inspiration.js') }}"></script>{% endblock %}

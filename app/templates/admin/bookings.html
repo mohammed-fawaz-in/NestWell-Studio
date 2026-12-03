@@ -1,0 +1,21 @@
+{% extends "admin/layout.html" %}
+{% block title %}Bookings{% endblock %}
+{% block nav_active %}bookings{% endblock %}
+{% block heading %}Bookings{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <input class="input grow" id="q" type="search" placeholder="Search reference, name, email, phone, location" aria-label="Search bookings">
+  <select class="select" id="status" aria-label="Status"><option value="">All statuses</option></select>
+  <input class="input" id="date_from" type="date" aria-label="From date" title="Appointment from">
+  <input class="input" id="date_to" type="date" aria-label="To date" title="Appointment to">
+  <select class="select" id="sort" aria-label="Sort">
+    <option value="created_desc">Newest first</option><option value="created_asc">Oldest first</option>
+    <option value="date_asc">Appointment: soonest</option><option value="date_desc">Appointment: latest</option></select>
+  <button class="btn btn--ghost btn--sm" id="export" type="button"><i data-lucide="download"></i> Export CSV</button>
+</div>
+<div class="table-wrap">
+  <table class="table table--stack"><thead><tr><th>Reference</th><th>Customer</th><th>Service</th><th>Appointment</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="pager" id="pager"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/admin-bookings.js') }}"></script>{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import enquiry_form with context %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container">
+  <span class="eyebrow">Contact</span><h1>Say hello.</h1>
+  <p>Questions, ideas or a space you're not sure about? Send a message, no account required.</p>
+</div></div>
+<section class="section"><div class="container contact-grid">
+  <div>
+    <ul class="info-list">
+      <li><strong>Email</strong><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>
+      <li><strong>Phone</strong><span>{{ site.contact_phone }}</span></li>
+      <li><strong>Studio</strong><span>{{ site.address }}</span></li>
+      <li><strong>Hours</strong><span>{{ site.working_hours }}</span></li>
+    </ul>
+    <ul class="social">
+      {% for key, label in [('instagram_url','Instagram'),('facebook_url','Facebook'),('pinterest_url','Pinterest'),('linkedin_url','LinkedIn')] %}
+        {% if site[key] %}<li><a href="{{ site[key] }}" target="_blank" rel="noopener noreferrer">{{ label }}</a></li>{% endif %}
+      {% endfor %}
+    </ul>
+    <div class="map-box">
+      {% if site.map_embed_url %}
+        <iframe src="{{ site.map_embed_url }}" title="Studio location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      {% else %}
+        <span>Map not set up yet.<br>Add a Google Maps embed link in Admin → Settings.</span>
+      {% endif %}
+    </div>
+  </div>
+  <div id="enquiry-wrap">{{ enquiry_form('contact-enquiry') }}</div>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/enquiry.js') }}"></script>{% endblock %}

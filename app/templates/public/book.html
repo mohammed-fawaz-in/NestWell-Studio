@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Book a consultation{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container">
+  <span class="eyebrow">Book</span><h1>Book a consultation</h1>
+  <p>Pick a service, choose a slot and tell us about the property. No account needed, though you can <a href="{{ url_for('auth.login', next='/book') }}">sign in</a> to track bookings in your dashboard.</p>
+</div></div>
+<section class="section" style="padding-top:var(--sp-6)"><div class="container--narrow" id="book-app"
+  data-first="{{ window_first }}" data-last="{{ window_last }}" data-preselect="{{ preselect }}" data-currency="{{ site.currency_symbol }}">
+  <ol class="wizard-steps" aria-label="Progress">
+    <li data-step-label="1">Service</li><li data-step-label="2">Date &amp; time</li>
+    <li data-step-label="3">Property</li><li data-step-label="4">Confirm</li>
+  </ol>
+
+  <div class="wizard-panel" data-step="1">
+    <h2>Which service do you need?</h2>
+    <div class="pick-grid" id="service-picks">
+      {% for s in services %}
+      <button class="pick" type="button" data-service="{{ s.id }}" data-name="{{ s.name }}"><strong>{{ s.name }}</strong><span>{{ s.short_description }}</span></button>
+      {% else %}
+      <div class="empty" style="grid-column:1/-1"><p>No services are available to book yet.</p></div>
+      {% endfor %}
+    </div>
+    <div class="field-error" id="err-service_id"></div>
+  </div>
+
+  <div class="wizard-panel" data-step="2">
+    <h2>Choose a date and time</h2>
+    <div class="calendar">
+      <div class="cal-head">
+        <button class="icon-btn" type="button" id="cal-prev" aria-label="Previous month"><i data-lucide="chevron-left"></i></button>
+        <strong id="cal-title"></strong>
+        <button class="icon-btn" type="button" id="cal-next" aria-label="Next month"><i data-lucide="chevron-right"></i></button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <p class="field-help">Struck-through days are closed or fully booked.</p>
+    <h3 id="slot-title" style="margin-top:var(--sp-5)" hidden></h3>
+    <div class="slots" id="slots" aria-live="polite"></div>
+    <div class="field-error" id="err-slot"></div>
+  </div>
+
+  <div class="wizard-panel" data-step="3">
+    <h2>About the property</h2>
+    <form id="property-form" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="property_type">Property type <span class="req">*</span></label>
+          <select class="select" id="property_type" name="property_type" required>
+            <option value="">Select…</option>{% for key, label in property_types %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+          </select></div>
+        <div class="field"><label for="property_size_sqft">Size (sq ft)</label><input class="input" id="property_size_sqft" name="property_size_sqft" type="number" min="50" inputmode="numeric"></div>
+        <div class="field full"><label for="property_location">Property location <span class="req">*</span></label><input class="input" id="property_location" name="property_location" maxlength="200" required placeholder="Area and city"></div>
+        <div class="field"><label for="estimated_budget">Estimated budget ({{ site.currency_symbol }})</label><input class="input" id="estimated_budget" name="estimated_budget" type="number" min="0" inputmode="numeric"></div>
+        <div class="field full"><label for="description">Project description</label><textarea class="textarea" id="description" name="description" maxlength="3000" placeholder="Rooms involved, style you like, timeline…"></textarea></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="wizard-panel" data-step="4">
+    <h2>Your details</h2>
+    <div class="summary-box" id="summary"></div>
+    <form id="contact-form" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="name">Full name <span class="req">*</span></label><input class="input" id="name" name="name" autocomplete="name" maxlength="120" required value="{{ prefill.name }}"></div>
+        <div class="field"><label for="email">Email <span class="req">*</span></label><input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="254" required value="{{ prefill.email }}"></div>
+        <div class="field"><label for="phone">Phone <span class="req">*</span></label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required value="{{ prefill.phone }}"></div>
+      </div>
+      <div class="honeypot" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    </form>
+  </div>
+
+  <div class="wizard-panel" data-step="done">
+    <div class="success-panel">
+      <i data-lucide="check-circle-2"></i>
+      <h2>Request received</h2>
+      <p>Your booking reference is</p>
+      <div class="ref" id="done-ref"></div>
+      <p class="muted" id="done-text"></p>
+      <div class="row" style="justify-content:center">
+        <a class="btn btn--ghost" id="done-track" href="{{ url_for('public.track') }}">Track this booking</a>
+        <a class="btn" href="{{ url_for('public.home') }}">Back to home</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wizard-nav" id="wizard-nav">
+    <button class="btn btn--ghost" type="button" id="btn-back">Back</button>
+    <button class="btn" type="button" id="btn-next">Continue</button>
+  </div>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/book.js') }}"></script>{% endblock %}

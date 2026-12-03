@@ -1,0 +1,9 @@
+{% extends "customer/layout.html" %}
+{% block title %}Notifications{% endblock %}
+{% block nav_active %}notifications{% endblock %}
+{% block heading %}Notifications{% endblock %}
+{% block content %}
+<div class="panel"><div class="panel-head"><h2>Recent activity</h2><button class="btn btn--ghost btn--sm" id="mark-all" type="button">Mark all as read</button></div>
+<ul class="list" id="notes"></ul></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pages/account-notifications.js') }}"></script>{% endblock %}

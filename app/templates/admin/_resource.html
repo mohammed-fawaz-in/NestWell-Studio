@@ -1,0 +1,6 @@
+<div class="toolbar row--between">
+  <span class="muted">{{ cfg.intro }}</span>
+  <button class="btn btn--sm" id="add-btn" type="button"><i data-lucide="plus"></i> Add {{ cfg.singular }}</button>
+</div>
+<div class="table-wrap"><table class="table table--stack"><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+<script type="application/json" id="resource-config">{{ cfg|tojson }}</script>

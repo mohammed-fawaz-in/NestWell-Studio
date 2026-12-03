@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Services{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container">
+  <span class="eyebrow">Services</span><h1>What we can do for you</h1>
+  <p>Whether it is one room or a whole building, pick the service that fits and book a consultation.</p>
+</div></div>
+<div class="container">
+  {% for s in services %}
+  <article class="service-block">
+    <div class="media-frame reveal"><img src="{{ s.image|upload }}" alt="{{ s.name }}" loading="lazy"></div>
+    <div class="reveal">
+      <span class="eyebrow">{{ '%02d'|format(loop.index) }}</span>
+      <h2>{{ s.name }}</h2>
+      <p class="muted">{{ s.description or s.short_description }}</p>
+      <div class="row">
+        <a class="btn" href="{{ url_for('bookings.book_page', service=s.id) }}">Book this service</a>
+        <a class="link-arrow" href="{{ url_for('public.service_detail', slug=s.slug) }}">Details</a>
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <div class="empty" style="margin-block:var(--sp-7)"><h3>No services yet</h3><p>Services added in the admin panel will appear here.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

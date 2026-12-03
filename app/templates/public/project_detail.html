@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import project_card, compare with context %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block description %}{{ project.summary or project.title }}{% endblock %}
+{% block content %}
+<img class="project-hero" src="{{ project.cover|upload }}" alt="{{ project.title }}" fetchpriority="high">
+<section class="section" style="padding-top:var(--sp-6)">
+  <div class="container">
+    <div class="row row--between" style="align-items:flex-start">
+      <div>
+        <ul class="tags">{% for c in project.categories %}<li>{{ c.name }}</li>{% endfor %}</ul>
+        <h1>{{ project.title }}</h1>
+      </div>
+      <button class="btn btn--ghost {{ 'is-saved' if project.id in saved }}" type="button" data-save="{{ project.id }}"
+        aria-pressed="{{ 'true' if project.id in saved else 'false' }}"><i data-lucide="heart"></i> Save</button>
+    </div>
+    <dl class="spec-list">
+      <div><dt>Location</dt><dd>{{ project.location or '-' }}</dd></div>
+      <div><dt>Property size</dt><dd>{{ ('{:,} sq ft'.format(project.property_size_sqft)) if project.property_size_sqft else '-' }}</dd></div>
+      <div><dt>Completed</dt><dd>{{ project.completed_on|nice_date('%B %Y') or '-' }}</dd></div>
+      <div><dt>Images</dt><dd>{{ project.gallery_images|length }}</dd></div>
+    </dl>
+    <div class="grid-2" style="align-items:start">
+      <div class="prose">
+        <p>{{ project.summary }}</p>
+        {% for para in (project.description or '').split('\n\n') if para.strip() %}<p>{{ para }}</p>{% endfor %}
+      </div>
+      {% if project.materials %}
+      <div><span class="eyebrow">Materials used</span>
+        <ul class="tags">{% for m in project.materials %}<li>{{ m.name }}</li>{% endfor %}</ul></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if project.gallery_images %}
+<section class="section" style="padding-top:0"><div class="container">
+  <div class="gallery">
+    {% for img in project.gallery_images %}<figure class="reveal"><img src="{{ img.filename|upload }}" alt="{{ img.alt_text or project.title }}" loading="lazy"></figure>{% endfor %}
+  </div>
+</div></section>
+{% endif %}
+
+{% if project.before_image and project.after_image %}
+<section class="section section--tint"><div class="container--narrow">
+  <span class="eyebrow">Before &amp; after</span><h2>The transformation</h2>
+  {{ compare(project.before_image.filename, project.after_image.filename, project.title) }}
+</div></section>
+{% endif %}
+
+<section class="section section--dark"><div class="container--narrow" style="text-align:center">
+  <h2>Like what you see?</h2>
+  <p class="muted">Tell us about your space and we'll talk through what's possible.</p>
+  <a class="btn btn--light" href="{{ url_for('bookings.book_page') }}">Book a consultation</a>
+</div></section>
+
+{% if related %}
+<section class="section"><div class="container">
+  <div class="section-head"><h2>More projects</h2></div>
+  <div class="project-grid">{% for p in related %}{{ project_card(p, saved) }}{% endfor %}</div>
+</div></section>
+{% endif %}
+{% endblock %}

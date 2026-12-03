@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}FAQ{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container">
+  <span class="eyebrow">FAQ</span><h1>Common questions</h1>
+  <p>Can't find your answer? <a href="{{ url_for('public.contact') }}">Send us a message</a>.</p>
+</div></div>
+<section class="section"><div class="container--narrow">
+  {% for f in faqs %}
+  <details class="accordion"><summary>{{ f.question }}</summary><div class="answer">{{ f.answer }}</div></details>
+  {% else %}
+  <div class="empty"><h3>No questions yet</h3><p>FAQs added in the admin panel will show here.</p></div>
+  {% endfor %}
+</div></section>
+{% endblock %}

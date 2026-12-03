@@ -1,103 +1,142 @@
-# Interior studio website
+# NestWell Studio
 
-A full-stack site for an interior design studio: public pages, customer accounts, guest enquiries and bookings, and an admin panel. Flask + SQLAlchemy on the back, plain HTML/CSS/JS on the front (no framework), Chart.js for the admin charts.
+A full-stack website and booking platform for an interior design studio. Visitors browse the portfolio, send enquiries and book consultations without needing an account. Customers get a dashboard, and the studio team manages everything from an admin panel.
 
-> **Status, read this first.** This was written in an environment that had no network, so the Flask extensions (Flask-SQLAlchemy, Flask-Login, Flask-WTF, ...) could not be installed. Python files compile, all templates parse, all JavaScript passes a syntax check, and the placeholder image generator was run. **The app itself and the test suite have never been executed.** Expect to fix a few small things on the first run. Start with `pytest`, it will point at them quickly.
+Built with **Flask, SQLAlchemy and vanilla JavaScript** (no front-end framework).
 
-## Quick start
+## Screenshots
 
-```bash
-python -m venv venv && source venv/bin/activate      # Windows: venv\Scripts\activate
+![Home page](screenshots/home.png)
+
+![Admin dashboard](screenshots/admin.png)
+
+![Mobile view](screenshots/mobile.png)
+
+## Features
+
+**Public website**
+- Home, about, services, portfolio with project detail pages, inspiration gallery, FAQ and contact
+- Before/after image slider and a budget estimator driven by admin-editable pricing
+- Light and dark theme, WhatsApp chat button, fully responsive layout
+- Guest enquiries with no account needed
+
+**Bookings**
+- Pick a service, date and time slot, with a live availability calendar
+- Double booking is blocked in two places: a check before saving, and a unique database index
+- Status history for every booking (pending, confirmed, rescheduled, cancelled, completed)
+- Guests can track a booking with a reference plus email
+
+**Customer accounts**
+- Register, log in, verify email, reset password
+- Dashboard with bookings, messages, saved projects, notifications and profile
+
+**Admin panel** (`/admin`)
+- Four roles: customer, staff, admin and super admin, enforced on the server
+- Dashboard with Chart.js analytics, booking and enquiry management, CSV export
+- Manage portfolio, services, FAQs, categories, inspiration, pricing rules and site settings
+- Activity log of admin actions
+
+**Security**
+- Hashed passwords, login lockout, single-use expiring reset tokens
+- CSRF protection, output escaping, strict Content-Security-Policy
+- Rate limiting, honeypot fields, validated and re-encoded image uploads
+- Customers get "not found" for other people's records, so ids can't be probed
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Backend | Python, Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF, Flask-Migrate, Flask-Mail |
+| Database | SQLite for development, PostgreSQL-ready |
+| Frontend | HTML5, CSS3, JavaScript (ES modules), Chart.js, GSAP, Lucide icons |
+| Images | Pillow |
+| Tests | pytest |
+
+## Run it locally (Windows)
+
+You need Python 3.12 and Git.
+
+```
+git clone https://github.com/mohammed-fawaz-in/NestWell-Studio.git
+cd NestWell-Studio
+py -3.12 -m venv venv
+venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env                                  # then set ADMIN_EMAIL / ADMIN_PASSWORD at least
-flask --app run init-db                               # creates tables + roles
-flask --app run create-admin                          # first Super Admin (reads ADMIN_* from .env, or prompts)
-flask --app run seed                                  # optional: sample content + stock photos (needs internet)
-python run.py                                         # http://127.0.0.1:5000
 ```
 
-Admin panel: `/admin/login`. Customers sign in at `/login`. The two doors are separate on purpose, a customer password does nothing at the admin door and the other way round.
+Create a file named `.env` in the project folder with these lines (use your own values):
 
-Run the tests with `pytest`. Old seed with fake testimonials? `flask --app run clear-samples` removes them.
+```
+APP_ENV=development
+SECRET_KEY=any-long-random-text
+ADMIN_EMAIL=you@example.com
+ADMIN_PASSWORD="choose-a-strong-password-1"
+```
 
-Using this on a CV? See `RESUME.md`.
+Then set up the database and start the site:
 
-## What is where
+```
+flask --app run init-db
+flask --app run create-admin
+flask --app run seed
+python run.py
+```
 
-| Area | Files |
-|---|---|
-| App factory, security headers, error pages | `app/__init__.py` |
-| Models (25 tables) | `app/models/` |
-| Business logic (bookings, email, notifications, uploads, estimator) | `app/services/` |
-| Routes and JSON API | `app/routes/` (`public`, `auth`, `bookings`, `messages`, `customer`, `admin`, `admin_content`) |
-| Templates | `app/templates/{public,auth,customer,admin}` |
-| CSS | `app/static/css/` (`tokens.css` holds all design tokens) |
-| JS | `app/static/js/` (`api.js`, `ui.js`, `main.js`, `shell.js`, then one file per page in `pages/`) |
-| Tests | `tests/` |
+Open http://127.0.0.1:5000. The admin panel is at http://127.0.0.1:5000/admin/login.
 
-Tables beyond the ones named in the brief include `project_materials`, `project_categories` (many-to-many), `inspiration_items`, `faqs`, `team_members`, `pricing_rules` and `booking_change_requests`.
+On Mac or Linux, activate the environment with `source venv/bin/activate` instead.
 
-## Roles
+Run the tests with `pytest`.
 
-| Role | Can do |
-|---|---|
-| Staff | Bookings and messages (view, reply, confirm, reschedule, assign, notes, CSV export) |
-| Admin | Everything staff can, plus customers, all content, estimator pricing, settings, activity log |
-| Super Admin | Everything, plus creating staff and changing roles |
-| Customer | Own bookings, own conversations, saved projects, profile |
+## Project structure
 
-Customers only ever reach their own data. A booking or conversation that isn't theirs returns 404, not 403, so ids can't be probed.
-
-## How the main flows work
-
-**Guest enquiry.** `POST /api/enquiries` needs only an email and a message. It creates a conversation with an `ENQ-XXXXXXXX` reference, alerts staff, and sends an acknowledgement if SMTP is configured. Staff reply from the admin inbox and the reply goes out by email. Guests reply to that email normally. **Inbound email is not read back into the system**, so the guest's second message reaches whoever owns the studio's mailbox, not the inbox in the admin panel. Registered customers get a proper in-app thread.
-
-**Booking.** Pick service, date, slot, details. The server re-checks the window, the slot list and availability. Double booking is prevented twice: a check before insert, and a partial unique index on `appointments (slot_date, slot_time) WHERE is_active` so two simultaneous requests can't both win. Cancelled/rejected bookings release their slot. Guests get a `BK-XXXXXXXX` reference and can look it up with reference + email at `/track`.
-
-**Email.** With `MAIL_SERVER` empty nothing is sent and the app says so (the admin reply toast reads "saved but NOT emailed", responses carry `not_configured`). In development the email bodies, including reset links, are printed to the console. Changing a customer's email is refused outright until SMTP exists, because it needs a verification link.
+```
+app/
+  models/      database tables
+  routes/      pages and JSON API (public, auth, bookings, messages, customer, admin)
+  services/    booking rules, email, notifications, uploads, estimator
+  utils/       validation, security helpers, responses
+  templates/   Jinja pages (public, auth, customer, admin)
+  static/      CSS and JavaScript (one script per page)
+tests/         pytest suite
+config.py      development, production and testing settings
+run.py         entry point
+```
 
 ## Configuration
 
-See `.env.example`. The ones that matter:
+Settings come from environment variables (see `.env.example`):
 
-- `SECRET_KEY` is required in production (the app refuses to start without it).
-- `APP_BASE_URL` should be set in production so links in emails don't depend on the incoming Host header.
-- `DATABASE_URL` for PostgreSQL, e.g. `postgresql://user:pass@host/db`. SQLite is the default.
-- `TRUST_PROXY=1` when behind nginx or a platform proxy, so client IPs (rate limiting, logs) are right.
-- Everything customer-facing (name, contact details, hours, social links, map, booking slot times, closed weekdays, hero text) lives in **Admin → Settings**.
+- `SECRET_KEY` is required in production
+- `APP_BASE_URL` sets the site address used in emails
+- `DATABASE_URL` switches to PostgreSQL, for example `postgresql://user:pass@host/db`
+- `TRUST_PROXY=1` when running behind a reverse proxy
+- `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` turn on real email. Without them nothing is sent and the app says so.
 
-## Migrations
-
-`init-db` uses `create_all`, which is fine to get going. For anything you will keep, use Flask-Migrate:
-
-```bash
-flask --app run db init
-flask --app run db migrate -m "initial"
-flask --app run db upgrade
-```
-
-I couldn't generate the initial migration here (Flask-Migrate wasn't installable), so `migrations/` is empty until you run the above. Check the generated file once: the partial unique index on `appointments` should appear in it.
-
-## Production checklist
-
-- `APP_ENV=production`, a real `SECRET_KEY`, HTTPS (cookies are marked secure in production).
-- `gunicorn run:app`, behind a reverse proxy; serve `app/static/uploads` from the proxy if you like.
-- Configure SMTP and `APP_BASE_URL`.
-- Run `flask --app run purge-deleted` on a schedule. Deleted enquiries are soft-deleted and kept for 90 days first.
-- Replace seed content (see below).
-
-## Known limits
-
-- **Rate limiting is in memory, per process.** Fine for one worker. With several gunicorn workers each counts separately; swap in Redis (or Flask-Limiter) if you need exact limits. Logins also lock an account for 15 minutes after 5 bad passwords, which is stored in the database and works across workers.
-- **Seed content is placeholder.** Sample photos are free Pexels stock (see `PHOTO_CREDITS.md`), downloaded onto your machine by `seed`; if you're offline they fall back to illustrations drawn with Pillow. Already seeded? Run `flask --app run use-photos` to swap them in. The sample before/after slider is just a dimmed copy of the same photo, so replace it too. The team has no photos on purpose. The seed no longer creates testimonials or team members at all, because invented quotes and staff are worse than an empty section. Both sections stay hidden until you add real ones in the admin panel.
-- Portfolio and inspiration grids are rendered by JavaScript from the API. Without JS they stay empty (the rest of the site works).
-- Monthly dashboard charts bucket rows in Python rather than SQL so the same code runs on SQLite and PostgreSQL. Fine for thousands of rows, not millions.
-- Uploaded images are re-encoded (EXIF stripped), capped at 2200px and 6 MB, and given random names. There's no virus scanning.
-- Notifications are in-app plus email; there's no push or SMS.
-- Third-party scripts load from CDNs (GSAP, Lucide, Chart.js, Google Fonts). If they're blocked the site still works, just without animation, icons or charts.
+Studio name, contact details, hours, social links, WhatsApp number and booking slot times are edited in **Admin > Settings**, not in code.
 
 ## API
 
-Everything returns `{"ok": true, "data": ...}` or `{"ok": false, "error": "...", "errors": {field: message}}`. Status codes: 201 created, 401 not signed in, 403 wrong role, 404 not found (also for other people's data), 409 conflict (slot taken), 422 validation, 429 rate limited. State-changing calls need the `X-CSRFToken` header, which the bundled JS adds from the page's meta tag.
+Every endpoint returns `{"ok": true, "data": ...}` or `{"ok": false, "error": "...", "errors": {field: message}}`.
+State-changing requests need the `X-CSRFToken` header, which the bundled JavaScript adds.
+List all routes with `flask --app run routes`.
 
-The endpoint groups in the brief all exist (`/api/auth/*`, `/api/projects`, `/api/services`, `/api/enquiries`, `/api/bookings`, `/api/customer/*`, `/api/admin/*`), plus the estimator, inspiration, FAQ, availability and tracking endpoints. `flask --app run routes` lists them all.
+## Deployment notes
+
+- Set `APP_ENV=production`, a real `SECRET_KEY` and `APP_BASE_URL`
+- Serve with `gunicorn run:app` behind a reverse proxy
+- For anything you keep, use migrations: `flask --app run db init`, `db migrate`, `db upgrade`
+- Run `flask --app run purge-deleted` on a schedule to clear old deleted enquiries
+
+## Known limits
+
+- Rate limiting is in memory per process. With several workers, use Redis or Flask-Limiter.
+- Inbound email is not read back into the system. Studio replies go out by email, and a guest's reply lands in the studio mailbox.
+- The sample photos are free Pexels stock images (see `PHOTO_CREDITS.md`), not real projects. Replace them in Admin > Portfolio.
+- The sample before/after slider uses a dimmed copy of the same photo.
+- The seed adds no testimonials or team members. Add real ones in the admin panel.
+- Charts and icons load from CDNs, so they need an internet connection.
+
+## Author
+
+Mohammed Fawaz, Mangalore. [GitHub](https://github.com/mohammed-fawaz-in)
